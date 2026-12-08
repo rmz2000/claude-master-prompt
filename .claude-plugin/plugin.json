@@ -1,0 +1,8 @@
+{
+  "name": "master-prompt",
+  "version": "0.1.0",
+  "description": "A Master Prompt button above the message box that rewrites your draft into a detailed, well-structured prompt for Claude.",
+  "author": { "name": "rmz" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
