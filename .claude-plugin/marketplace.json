@@ -2,5 +2,15 @@
   "name": "claude-master-prompt",
   "owner": { "name": "rmz" },
   "description": "Master Prompt: rewrite a rough draft into a detailed, well-structured prompt for Claude.",
-  "plugins": [{ "name": "master-prompt", "source": "./" }]
+  "plugins": [
+    {
+      "name": "master-prompt",
+      "source": "./",
+      "description": "A Master Prompt button above the message box that rewrites your draft into a detailed, well-structured prompt for Claude.",
+      "author": { "name": "rmz" },
+      "homepage": "https://github.com/rmz2000/claude-master-prompt",
+      "repository": "https://github.com/rmz2000/claude-master-prompt",
+      "license": "MIT"
+    }
+  ]
 }
