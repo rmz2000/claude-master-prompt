@@ -35,6 +35,27 @@ claude plugin install master-prompt --marketplace rmz2000/claude-master-prompt
 - **Claude Code sessions:** the desktop app's Code tab, the terminal and VS Code. In VS Code the answer fields are the editor's own text fields.
 - **Not the regular Chat tab:** mods only run in Claude Code sessions.
 
+## What it sends, and where
+
+Master Prompt sends something only when you press **✨ Master Prompt**, **❓ Clarify first** or **✨ Write master prompt**. Each press makes one request to Claude through your own Claude Code session, on the session's model and account. Master Prompt contacts no other server.
+
+The request contains:
+
+- **Your draft:** the text in your message box.
+- **Your answers** to Clarify first's questions, if any.
+- **A brief of your project:** a two-level listing of the working folder (build and dependency folders left out) and the first part of the files that describe it (CLAUDE.md, README, package.json and similar). Claude Code's credential masker (`$.session.redact`, part of Claude Code itself, not another plugin) masks anything that looks like a secret first. If masking fails, only the listing is sent, never the files unmasked.
+- **The conversation:** in a session that already has one, the request runs over the session's own transcript (`$.model.fork`), so the rewrite can use what has been said. Before the first message, it is a plain request on the session's model instead (`$.model.complete`).
+
+The reply is only written into your message box. Master Prompt never sends a message for you (you press Enter), and it stores nothing outside the session.
+
+## What its hooks do
+
+- **`prompt.submit`:** when you send a message, Master Prompt only removes its Undo button. It does not read, change or block the message.
+- **`session.start`:** after a reload, resets the strip if a rewrite was interrupted.
+- **`ui.render`, `ui.message`, `ui.fault`:** draw the strip and the answer boxes, receive what you type into them, and fall back to plain text fields if the boxes cannot be drawn.
+
+The only `$.prompt.submit` call in this repository is in `hooks/register.test.tsx`. It is a unit test standing in for you sending a message; the mod itself never submits prompts.
+
 ## Cost
 
 Rewrites run on the session's own model and count toward the session's usage, the same as a message to Claude.
