@@ -16,21 +16,19 @@ Nothing is sent until you press Enter, so you can edit the result first.
 
 ## Install
 
-In the Claude desktop app, click **+** next to the prompt box, then **Plugins** and **Add marketplace**. Enter `rmz2000/claude-master-prompt`, then click **Add plugin** for Master Prompt.
-
-At the prompt of a Claude Code terminal session:
+Send this as a message in any Claude Code session, in the Claude desktop app's Code tab or in a terminal:
 
 ```
 /plugin install master-prompt --marketplace rmz2000/claude-master-prompt
 ```
 
-From a shell:
+If asked, confirm adding the marketplace and choose the **user** scope. You only do this once: Master Prompt then loads in every new Claude Code session, in any folder.
+
+From a shell instead:
 
 ```
 claude plugin install master-prompt --marketplace rmz2000/claude-master-prompt
 ```
-
-Answer `y` to add the marketplace, and choose the **user** scope. Master Prompt then loads in every new Claude Code session, in any folder.
 
 ## Where it works
 
