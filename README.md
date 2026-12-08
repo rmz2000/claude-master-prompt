@@ -14,6 +14,60 @@ Both buttons are project-aware. Before writing, the mod reads the working folder
 
 Nothing is sent until you press Enter, so you can edit the result first.
 
+## Before and after
+
+Two real rewrites from Master Prompt's testing, unedited. It sizes the prompt to the task: a small fix stays a short paragraph, and a new app gets a structured brief.
+
+### A small fix
+
+**You type:**
+
+```
+the save button on my settings page doesn't do anything when I click it, fix it
+```
+
+**✨ Master Prompt turns it into:**
+
+> The Save button on my settings page does nothing when I click it. Find the settings page and its save handling in the project, and find the root cause before changing anything. Check whether the click handler fires, whether a request or storage write happens, whether an error shows up in the console or server logs, and whether the saved values persist. Fix the cause with the smallest change that works, and keep the rest of the settings page and any code it shares working. Then confirm the fix: click Save, check that the changes persist after a reload, and run the existing tests if there are any. Tell me what the root cause was, what you changed (files and lines), and how you verified it. Report only what you actually observed, and if you couldn't run the app or tests, say so rather than assuming it works.
+
+### A small app
+
+**You type:**
+
+```
+Build me a todo app. I need to add tasks, complete them, edit and delete them. Save everything when I close it. Use whatever technology is easiest.
+```
+
+<details>
+<summary><b>✨ Master Prompt turns it into</b> (click to expand)</summary>
+
+```markdown
+# Build a Simple Todo App
+
+## Objective
+Build a todo app where I can add, complete, edit and delete tasks, with everything saved between sessions.
+
+## Requirements
+1. **Add:** create a new task by entering its text.
+2. **Complete:** mark a task as done and see the difference from open tasks.
+3. **Edit:** change the text of an existing task.
+4. **Delete:** remove a task.
+5. **Persistence:** all tasks, including their completed state and any edits, survive closing and reopening the app.
+
+## Platform and technology
+I haven't picked a technology. Choose the simplest option that meets these requirements and is easy for me to run. Before building, state your choice and why. If it would require installing anything significant or would cost money, ask me first.
+
+## Scope
+No accounts, backend, cloud sync or extra features beyond the five above.
+
+## Verification
+Run the app and check each action: add, complete, edit and delete. Then close and reopen the app and confirm the tasks and their states are still there. Report what you actually tested and the results, name anything you couldn't test, and include how I start the app.
+
+**Definition of done:** I can open the app, manage my tasks, close it, and find them exactly as I left them when I reopen it.
+```
+
+</details>
+
 ## Install
 
 Send this as a message in any Claude Code session, in the Claude desktop app's Code tab or in a terminal:
